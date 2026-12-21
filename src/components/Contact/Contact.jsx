@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -46,23 +46,22 @@ export default function Contact() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const form = e.currentTarget;
         setStatus('sending');
-        const formData = new FormData(e.target);
+        const formData = new FormData(form);
         formData.append('access_key', 'b620be6f-97bf-49eb-997c-1892e0404108');
         try {
             const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
             const data = await res.json();
             if (data.success) {
                 setStatus('success');
-                e.target.reset();
+                form.reset();
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
-                setStatus('idle');
-                alert('Something went wrong. Please try again.');
+                setStatus('error');
             }
         } catch {
-            setStatus('idle');
-            alert('Something went wrong. Please try again.');
+            setStatus('error');
         }
     };
 
@@ -82,7 +81,7 @@ export default function Contact() {
                     </span>
                     <h2 className={styles.title}>Let&apos;s Work Together</h2>
                     <p className={styles.subtitle}>
-                        I&apos;m actively seeking internships and full-time roles. Whether you have an opportunity or just want to say hi — my inbox is always open.
+                        I&apos;m actively seeking internships and full-time roles. Whether you have an opportunity or just want to say hi â€” my inbox is always open.
                     </p>
                 </motion.div>
 
@@ -97,7 +96,7 @@ export default function Contact() {
                     >
                         <div className={styles.infoCard}>
                             <p className={styles.infoIntro}>
-                                I&apos;m Vikash Kushwaha — a backend-focused developer from Delhi NCR who loves building things that scale. If you have a job opportunity, project, or collaboration in mind, let&apos;s connect!
+                                I&apos;m Vikash Kushwaha â€” a backend-focused developer from Delhi NCR who loves building things that scale. If you have a job opportunity, project, or collaboration in mind, let&apos;s connect!
                             </p>
 
                             <div className={styles.contactList}>
@@ -215,8 +214,8 @@ export default function Contact() {
                                             disabled={status === 'sending'}
                                         />
                                     </div>
-                                    <button
-                                        type="submit"
+                                    {status === 'error' && <p role="alert">Unable to send your message. Please try again or <a href="mailto:vikashkus7309@gmail.com">email me directly</a>.</p>}
+                                    <button type="submit"
                                         className={styles.submitBtn}
                                         disabled={status === 'sending'}
                                         id="contact-submit"
@@ -241,7 +240,7 @@ export default function Contact() {
                         <span>&lt;</span>VK<span>/&gt;</span>
                     </span>
                     <p className={styles.footerText}>
-                        © {new Date().getFullYear()} Vikash Kushwaha · Built with Next.js &amp; Framer Motion
+                        Â© {new Date().getFullYear()} Vikash Kushwaha Â· Built with Next.js &amp; Framer Motion
                     </p>
                     <div className={styles.footerLinks}>
                         <a href="https://github.com/its-vikash-Kushwaha" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -253,3 +252,6 @@ export default function Contact() {
         </>
     );
 }
+
+
+
