@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Moon, Sun, Menu, X } from 'lucide-react';
@@ -7,6 +7,7 @@ import Contact from '@/components/Contact/Contact';
 import Chat from '@/components/Chat/Chat';
 
 const projects = [
+  { number: '01', title: 'FarmXChain', type: 'FEATURED INTERNSHIP PROJECT · INFOSYS SPRINGBOARD', description: 'A blockchain-based agricultural supply chain platform connecting farmers, distributors, retailers, and consumers.', features: ['Farmer onboarding and verification', 'Crop traceability and marketplace listings', 'Order management and logistics tracking'], stack: ['Java', 'Spring Boot', 'React', 'MySQL', 'Solidity', 'Ethereum'], github: 'https://github.com/its-vikash-Kushwaha/FarmXChain-finalProject', featured: true },
   { number: '02', title: 'IRCTC Railway Reservation', type: 'BACKEND APPLICATION', description: 'A railway reservation simulation built around train search and passenger bookings.', features: ['User authentication', 'Train search and bookings', 'Seat inventory management'], stack: ['Java', 'Spring Boot', 'MySQL', 'REST API'], github: 'https://github.com/its-vikash-Kushwaha/IRCTC-Railways' },
   { number: '03', title: 'College Discovery Platform', type: 'FULL-STACK APPLICATION', description: 'A platform for discovering and comparing colleges, with a personal watchlist.', features: ['Search and filtering', 'College comparisons and watchlists', 'Ratings and authentication'], stack: ['Next.js', 'PostgreSQL', 'JWT'], github: 'https://github.com/its-vikash-Kushwaha/college-discovery', live: 'https://college-discovery-three.vercel.app' },
   { number: '04', title: 'Online Quiz Assessment', type: 'FULL-STACK APPLICATION', description: 'An assessment platform for students and administrators.', features: ['Question banks and timed tests', 'Automated grading', 'Performance analytics'], stack: ['JavaScript'], github: 'https://github.com/its-vikash-Kushwaha/Online-Quiz-Assessment-Platform' },
@@ -34,5 +35,6 @@ export default function Home() {
     <Chat/>
   </main>;
 }
+
 
 
