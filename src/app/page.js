@@ -19,8 +19,7 @@ const skills = [
 function ProjectCard({ project }) {
   return (
     <article className={`project-card ${project.featured ? 'project-featured' : ''}`}>
-      {/* TODO: Replace this placeholder with an approved FarmXChain screenshot. */}
-      {project.featured && <div className="project-placeholder" role="img" aria-label="Screenshot placeholder for FarmXChain"><span>FarmXChain</span><small>Project screenshot coming soon</small></div>}
+      {project.image ? <Link className={`project-visual ${project.featured ? 'project-visual-featured' : ''}`} href={`/projects/${project.slug}`} aria-label={`View ${project.title} details`}><Image src={project.image} alt={project.imageAlt} width={1600} height={900} sizes="(max-width: 900px) 100vw, 50vw"/><span>{project.imageLabel}</span></Link> : project.slug === 'mygpt' ? <div className="project-visual project-visual-empty"><span>MyGPT screenshot coming soon</span></div> : null}
       <div className="project-card-content">
         <p className="project-kind">{project.type}</p>
         <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
@@ -47,4 +46,5 @@ export default function Home() {
     <Contact/><Chat/>
   </main>;
 }
+
 

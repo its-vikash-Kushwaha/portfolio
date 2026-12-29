@@ -1,6 +1,7 @@
 export const projects = [
   {
     slug: 'farmxchain', number: '01', title: 'FarmXChain', type: 'Infosys Springboard internship project', featured: true,
+    image: '/projects/farmxchain-marketplace.png', imageAlt: 'FarmXChain marketplace showing crop listings', imageLabel: 'Marketplace screenshot',
     description: 'A blockchain-based agricultural supply chain platform connecting farmers, distributors, retailers, and consumers.',
     problem: 'Agricultural supply chains need clearer product traceability across participants.',
     overview: 'FarmXChain explores how agricultural products can be traced through a multi-role supply chain. The platform brings farmer onboarding, crop listings, orders and delivery tracking together with blockchain-based crop records.',
@@ -11,6 +12,7 @@ export const projects = [
   },
   {
     slug: 'enterprise-knowledge-assistant', number: '02', title: 'Enterprise Knowledge Assistant', type: 'AI and backend application',
+    image: '/projects/atlas-architecture.png', imageAlt: 'Architecture diagram for the Enterprise Knowledge Assistant', imageLabel: 'Architecture diagram',
     description: 'A retrieval-augmented assistant for asking questions about uploaded documents.',
     problem: 'Finding relevant information across organizational documents can be time-consuming.',
     overview: 'Atlas Enterprise AI is an educational knowledge assistant that combines document ingestion, semantic retrieval, conversational memory and generated answers. The repository describes it as a teaching and reference implementation.',
@@ -37,3 +39,4 @@ export const projects = [
     github: 'https://github.com/its-vikash-Kushwaha/IRCTC-Railways',
   },
 ];
+
