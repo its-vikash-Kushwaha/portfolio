@@ -1,17 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { projects } from '@/data/projects';
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import Contact from '@/components/Contact/Contact';
 import Chat from '@/components/Chat/Chat';
 
-const projects = [
-  { number: '01', title: 'FarmXChain', type: 'FEATURED INTERNSHIP PROJECT · INFOSYS SPRINGBOARD', description: 'A blockchain-based agricultural supply chain platform connecting farmers, distributors, retailers, and consumers.', features: ['Farmer onboarding and verification', 'Crop traceability and marketplace listings', 'Order management and logistics tracking'], stack: ['Java', 'Spring Boot', 'React', 'MySQL', 'Solidity', 'Ethereum'], github: 'https://github.com/its-vikash-Kushwaha/FarmXChain-finalProject', featured: true },
-  { number: '02', title: 'IRCTC Railway Reservation', type: 'BACKEND APPLICATION', description: 'A railway reservation simulation built around train search and passenger bookings.', features: ['User authentication', 'Train search and bookings', 'Seat inventory management'], stack: ['Java', 'Spring Boot', 'MySQL', 'REST API'], github: 'https://github.com/its-vikash-Kushwaha/IRCTC-Railways' },
-  { number: '03', title: 'College Discovery Platform', type: 'FULL-STACK APPLICATION', description: 'A platform for discovering and comparing colleges, with a personal watchlist.', features: ['Search and filtering', 'College comparisons and watchlists', 'Ratings and authentication'], stack: ['Next.js', 'PostgreSQL', 'JWT'], github: 'https://github.com/its-vikash-Kushwaha/college-discovery', live: 'https://college-discovery-three.vercel.app' },
-  { number: '04', title: 'Online Quiz Assessment', type: 'FULL-STACK APPLICATION', description: 'An assessment platform for students and administrators.', features: ['Question banks and timed tests', 'Automated grading', 'Performance analytics'], stack: ['JavaScript'], github: 'https://github.com/its-vikash-Kushwaha/Online-Quiz-Assessment-Platform' },
-];
 const skills = [
   ['Backend & APIs', 'Java', 'Spring Boot', 'REST APIs', 'JWT', 'WebSockets'],
   ['Databases', 'MySQL', 'PostgreSQL', 'SQL'],
@@ -19,7 +15,7 @@ const skills = [
   ['Tools & fundamentals', 'Git', 'GitHub', 'Linux', 'DSA', 'OOP'],
 ];
 function ProjectCard({ project }) {
-  return <article className={`project-card ${project.featured ? "project-featured" : ""}`}><div className="project-top"><span>{project.number} / {project.type}</span><ArrowUpRight size={20} aria-hidden="true" /></div><h3>{project.title}</h3><p>{project.description}</p><ul className="features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul><div className="tags">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div><div className="project-links"><a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>{project.live && <a href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}</div></article>;
+  return <article className={`project-card ${project.featured ? "project-featured" : ""}`}><div className="project-top"><span>{project.number} / {project.type}</span><ArrowUpRight size={20} aria-hidden="true" /></div><h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3><p>{project.description}</p><ul className="features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul><div className="tags">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div><div className="project-links"><Link href={`/projects/${project.slug}`}>View details <ArrowUpRight size={15} /></Link><a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>{project.live && <a href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}</div></article>;
 }
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -35,6 +31,7 @@ export default function Home() {
     <Chat/>
   </main>;
 }
+
 
 
 
