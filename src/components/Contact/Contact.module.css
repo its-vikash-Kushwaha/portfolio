@@ -316,3 +316,11 @@ a.contactValue:hover { color: var(--brand); }
     .infoCard { padding: 24px; }
     .footerInner { flex-direction: column; text-align: center; }
 }
+/* Match contact spacing and text treatment to the rest of the site. */
+.contact { gap: 40px; }
+.heading { text-align: left; max-width: none; margin: 0; }
+.label { text-transform: none; letter-spacing: 0; border: 0; background: transparent; padding: 0; font-size: .86rem; }
+.title { font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
+.subtitle { max-width: 620px; }
+.contactLabel { text-transform: none; letter-spacing: 0; }
+.form,.infoCard,.success { border-radius: 12px; }

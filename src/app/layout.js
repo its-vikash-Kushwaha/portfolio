@@ -5,14 +5,14 @@ import { ThemeProvider } from "@/context/ThemeContext";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-    title: "Vikash Kushwaha • Backend Software Engineer",
-    description: "Portfolio of Vikash Kushwaha, an Aspiring Backend Developer specialized in Java, Spring Boot, and REST APIs. Showcasing projects in full-stack development and database management.",
+    title: "Vikash Kushwaha | Java Backend Developer",
+    description: "Portfolio of Vikash Kushwaha, Java Backend Developer working with Java, Spring Boot, REST APIs and databases.",
     keywords: ["Vikash Kushwaha", "Backend Developer", "Java Developer", "Spring Boot", "Portfolio", "Software Engineer"],
     authors: [{ name: "Vikash Kushwaha" }],
     openGraph: {
-        title: "Vikash Kushwaha | Backend Developer",
+        title: "Vikash Kushwaha | Java Backend Developer",
         description: "Explore the professional portfolio of Vikash Kushwaha.",
-        url: "https://vikash-kushwaha.vercel.app", // Placeholder for deployment
+        url: "https://portfolio-sage-nine-hlzxdum4hl.vercel.app",
         siteName: "Vikash Kushwaha Portfolio",
         locale: "en_US",
         type: "website",
