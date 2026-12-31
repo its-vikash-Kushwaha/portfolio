@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Moon, Sun, Menu, X } from 'lucide-react';
@@ -34,10 +34,17 @@ function ProjectCard({ project }) {
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  function handleMenuKeyDown(event) {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    }
+  }
   const nav = [['About', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Experience', '#experience'], ['Contact', '#contact']];
   return <main>
     <a className="skip-link" href="#about">Skip to content</a>
-    <header className="site-header"><nav className="nav-shell" aria-label="Main navigation"><a className="wordmark" href="#home" aria-label="Vikash Kushwaha, home">VK<span>.</span></a><div id="main-navigation" className={`nav-links ${open ? 'is-open' : ''}`}>{nav.map(([label, href]) => <a key={href} onClick={() => setOpen(false)} href={href}>{label}</a>)}</div><div className="nav-actions"><button className="icon-button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? <Sun size={19}/> : <Moon size={19}/>}</button><a className="nav-contact" href="#contact">Get in touch <ArrowUpRight size={15}/></a><button className="icon-button menu-button" onClick={() => setOpen(!open)} aria-controls="main-navigation" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button></div></nav></header>
+    <header className="site-header" onKeyDown={handleMenuKeyDown}><nav className="nav-shell" aria-label="Main navigation"><a className="wordmark" href="#home" aria-label="Vikash Kushwaha, home">VK<span>.</span></a><div id="main-navigation" className={`nav-links ${open ? 'is-open' : ''}`}>{nav.map(([label, href]) => <a key={href} onClick={() => setOpen(false)} href={href}>{label}</a>)}</div><div className="nav-actions"><button className="icon-button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? <Sun size={19}/> : <Moon size={19}/>}</button><a className="nav-contact" href="#contact">Get in touch <ArrowUpRight size={15}/></a><button ref={menuButtonRef} className="icon-button menu-button" onClick={() => setOpen(!open)} aria-controls="main-navigation" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button></div></nav></header>
     <section className="hero wrap" id="home"><div className="hero-copy"><p className="hero-role">Java Backend Developer</p><h1>Vikash Kushwaha<span>.</span></h1><p className="hero-description">I build REST APIs and backend services with Java, Spring Boot, MySQL and Redis.</p><p className="hero-availability">Open to internships and full-time roles</p><div className="hero-actions"><a className="button-primary" href="https://drive.google.com/file/d/10ZGCzoxxjd0WrNBYwH23lhrqnAX7rUot/view?usp=sharing" target="_blank" rel="noreferrer">View resume <ArrowUpRight size={17}/></a><a className="button-secondary" href="#projects">See projects <ArrowRight size={17}/></a></div><div className="hero-social"><a href="https://github.com/its-vikash-Kushwaha" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="https://www.linkedin.com/in/vikash-kushwaha-a97775250/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href="mailto:vikashkus7309@gmail.com"><Mail size={17}/> Email</a></div></div><div className="hero-aside"><div className="portrait-frame"><Image src="/profile.png" alt="Vikash Kushwaha" width={500} height={560} priority/></div></div></section>
     <section className="wrap content-section about-section" id="about"><div className="section-heading"><div><p className="eyebrow">About</p><h2>Building thoughtful backend systems.</h2></div><p>I’m a Java Backend Developer and B.Tech Computer Science student at KIET, graduating in 2027. I’m interested in clean APIs, data models, and solving practical problems.</p></div></section>
     <section className="work-section content-section" id="projects"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>Projects</h2></div><p>Applications exploring backend development, data, and practical user experiences.</p></div><div className="project-grid">{projects.map(project => <ProjectCard key={project.slug} project={project}/>)}</div><div className="contributions"><div><h3>Open-source contributions</h3><p>Explore my work on Eventra and LeetJournal.</p></div><div><a href="https://github.com/its-vikash-Kushwaha/Eventra" target="_blank" rel="noreferrer">Eventra <ArrowUpRight size={16}/></a><a href="https://github.com/its-vikash-Kushwaha/leet-journal" target="_blank" rel="noreferrer">LeetJournal <ArrowUpRight size={16}/></a><a href="https://github.com/its-vikash-Kushwaha" target="_blank" rel="noreferrer">All repositories <ArrowUpRight size={16}/></a></div></div></div></section>
@@ -46,5 +53,6 @@ export default function Home() {
     <Contact/><Chat/>
   </main>;
 }
+
 
 
